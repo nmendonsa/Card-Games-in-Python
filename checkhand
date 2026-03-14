@@ -1,0 +1,68 @@
+import math 
+
+def checkstraight(hand):
+    test = sorted(hand)
+    for i in range (0,3):
+        straight = test[0+i:5+i]
+        check = 1
+        check2 = 0
+        for i in straight:
+            check = check * i
+        if straight[0] - 1 == 0:
+            check2 = math.factorial(straight[4])
+        else:
+            check2 = math.factorial(straight[4])/math.factorial((straight[0]-1))
+        if check2 == check:
+            print("you have a straight")
+            print(straight)
+            return True
+    return False
+def checkflush(hand):
+    if hand.count("Hearts") == 5:
+        print("Flush")
+        return True
+    if hand.count("Diamonds") == 5:
+        print("Flush")
+        return True
+    if hand.count("Clubs") == 5:
+        print("Flush")
+        return True 
+    if hand.count("Spades") == 5:
+        print("Flush")
+        return True
+def checkstraightflush(Hand1,Hand2):
+    if checkflush(Hand1) == True and checkstraight(Hand2) == True:
+        print("straight flush")
+        return True
+def checketc(hand):
+    dict = {}
+    sum = 0
+    for i in hand:
+        dict[i] = hand.count(i)
+    for i in dict:
+        if dict[i] == 4:
+            return 6
+        elif dict[i] == 3:
+            sum += 3
+        elif dict[i] == 2:
+            sum += 2
+    return sum 
+def checkRoyalflush(hand1,hand2):
+    if checkflush(hand1) == True:
+        if checkthatonestupidAcehighcase(hand2) == True:
+            print("Royal Flush")
+            return True 
+
+def checkthatonestupidAcehighcase(hand2):
+     if hand2.count(13) >= 1:
+            if hand2.count(12) >= 1:
+                if hand2.count(11) >= 1:
+                    if hand2.count(10) >= 1:
+                        if hand2.count(1) >= 1:
+                            print ("Straight but the lame way")
+                            return True 
+
+
+
+
+
